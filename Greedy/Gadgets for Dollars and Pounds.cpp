@@ -1,109 +1,219 @@
 /**
  * Author: yassjd199
- * Problem: https://codeforces.com/contest/609/problem/D
  *
- * Approach:
- * Sort gadgets by their base cost and keep each day's minimum exchange rates
- * with the days they were reached. For a candidate day, merge the two sorted
- * gadget lists by converted price and check the cheapest k gadgets. Binary
- * search for the first affordable day.
  *
- * Complexity: O(n + m log m + k log n) time and O(n + m) space.
  */
 
 #include <bits/stdc++.h>
+#include <ext/pb_ds/assoc_container.hpp>
+#include <ext/pb_ds/tree_policy.hpp>
+ // namespace __DEBUG_UTIL__
+#ifndef ONLINE_JUDGE
+#include "debugTemplate.h"
+#define dbg(...)                                            \
+        std::cerr << __DEBUG_UTIL__::outer << __LINE__ << ": [", \
+            __DEBUG_UTIL__::printer(#__VA_ARGS__, __VA_ARGS__)
+#define dbgArr(...)                                         \
+        std::cerr << __DEBUG_UTIL__::outer << __LINE__ << ": [", \
+            __DEBUG_UTIL__::printer(#__VA_ARGS__, __VA_ARGS__)
+#else
+#define dbg(...)
+#define dbgArr(...)
+#endif
+using namespace __gnu_pbds;
 using namespace std;
+typedef pair<int , int> pii; typedef pair<long long , long long> pll; typedef vector<int> vii; typedef vector<long long> vll;
+double eps = std::numeric_limits<double>::epsilon( );
+#define f first
+#define s seconiiid
+#define pb push_back
+#define endl '\n'
+#define ll long long int
+#define ull unsigned long long int
+const int dx[4] = { 0, 0, -1, 1 } , dy[4] = { -1, 1, 0, 0 };
+// const int dx[8] = {0, 0, -1, 1, -1, -1, 1, 1}, dy[8] = {-1, 1, 0, 0, -1, 1, -1, 1};
+const int N = 1e6 + 1 , M = 30 , MOD = 1e9 + 7;
+#define all(x) (x).begin(), (x).end()
+#define rall(x) (x).rbegin(), (x).rend()
+template <typename T>
+using Set = tree<T , null_type , less<T> , rb_tree_tag , tree_order_statistics_node_update>;
+template <typename K , typename V>
+using Map = tree<K , V , less<K> , rb_tree_tag , tree_order_statistics_node_update>;
 
-using ll = long long;
 
-struct Gadget {
-    ll cost;
-    int index;
-};
 
-int main() {
-    ios::sync_with_stdio(false);
-    cin.tie(nullptr);
 
-    int n, m, k;
-    ll S;
-    if (!(cin >> n >> m >> k >> S)) return 0;
 
-    vector<ll> dollarRate(n + 1), poundRate(n + 1);
-    for (int day = 1; day <= n; ++day) cin >> dollarRate[day];
-    for (int day = 1; day <= n; ++day) cin >> poundRate[day];
-
-    vector<Gadget> dollars, pounds;
-    for (int index = 1; index <= m; ++index) {
-        int type;
-        ll cost;
-        cin >> type >> cost;
-        if (type == 1) dollars.push_back({cost, index});
-        else pounds.push_back({cost, index});
+void testcase( ) {
+    int n , m , k; ll S; cin >> n >> m >> k >> S;
+    ll A[n] , B[n];
+    for (int i = 0; i < n; i++) {
+        cin >> A[i];
     }
-
-    auto byCost = [](const Gadget& a, const Gadget& b) {
-        return tie(a.cost, a.index) < tie(b.cost, b.index);
-    };
-    sort(dollars.begin(), dollars.end(), byCost);
-    sort(pounds.begin(), pounds.end(), byCost);
-
-    vector<pair<ll, int>> minDollar(n + 1), minPound(n + 1);
-    for (int day = 1; day <= n; ++day) {
-        if (day == 1 || dollarRate[day] < minDollar[day - 1].first)
-            minDollar[day] = {dollarRate[day], day};
-        else
-            minDollar[day] = minDollar[day - 1];
-
-        if (day == 1 || poundRate[day] < minPound[day - 1].first)
-            minPound[day] = {poundRate[day], day};
-        else
-            minPound[day] = minPound[day - 1];
+    for (int i = 0; i < n; i++) {
+        cin >> B[i];
     }
+    vector<pll> dollar , bound;
+    for (int i = 0; i < m; i++) {
+        int t; ll c;
+        cin >> t >> c;
+        if (t == 1) dollar.emplace_back(c , i + 1);
+        else bound.emplace_back(c , i + 1);
+    }
+    sort(all(dollar));
+    sort(all(bound));
+    auto can = [&A , &dollar , &bound , &B , &n , &m , &k , &S] (int day) -> bool {
+        int have = 0;
+        ll s = S;
+        ll mn_dollar = 1e18 , mn_bound = 1e18;
+        for (int i = 0; i < day; i++) {
+            mn_dollar = min(mn_dollar , A[i]);
+            mn_bound = min(mn_bound , B[i]);
+        }
+        int i = 0 , j = 0;
+        for (; i < dollar.size( ) && j < bound.size( );) {
+            ll cost1 = mn_dollar * dollar[i].first , cost2 = mn_bound * bound[j].first;
+            if (cost1 < cost2) {
+                if (s >= cost1) {
+                    s -= cost1;
+                    have++;
+                    i++;
+                }
+                else return have >= k;
+            }
+            else {
+                if (s >= cost2) {
+                    s -= cost2;
+                    have++;
+                    j++;
+                }
+                else return have >= k;
 
-    auto canBuy = [&](int day, bool printPlan) {
-        ll spent = 0;
-        size_t i = 0, j = 0;
-
-        for (int bought = 0; bought < k; ++bought) {
-            bool takeDollar = i < dollars.size() &&
-                (j == pounds.size() ||
-                 dollars[i].cost * minDollar[day].first <=
-                     pounds[j].cost * minPound[day].first);
-
-            if (takeDollar) {
-                ll price = dollars[i].cost * minDollar[day].first;
-                if (price > S - spent) return false;
-                spent += price;
-                if (printPlan)
-                    cout << dollars[i].index << ' ' << minDollar[day].second << '\n';
-                ++i;
-            } else if (j < pounds.size()) {
-                ll price = pounds[j].cost * minPound[day].first;
-                if (price > S - spent) return false;
-                spent += price;
-                if (printPlan)
-                    cout << pounds[j].index << ' ' << minPound[day].second << '\n';
-                ++j;
-            } else {
-                return false;
             }
         }
-        return true;
+        while (i < dollar.size( )) {
+            ll cost = mn_dollar * dollar[i].first;
+            if (s >= cost) {
+                s -= cost;
+                have++;
+                i++;
+            }
+            else return have >= k;
+        }
+        while (j < bound.size( )) {
+            ll cost = mn_bound * bound[j].first;
+            if (s >= cost) {
+                s -= cost;
+                have++;
+                j++;
+            }
+            else return have >= k;
+        }
+        return have >= k;
+
     };
 
-    int left = 1, right = n, answer = -1;
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
-        if (canBuy(mid, false)) {
-            answer = mid;
-            right = mid - 1;
-        } else {
-            left = mid + 1;
+    int l = 1 , r = n , ans = -1;
+    while (l <= r) {
+        int m = (l + r) / 2;
+        if (can(m)) {
+            ans = m;
+            r = m - 1;
+        }
+        else {
+            l = m + 1;
+        }
+    }
+    cout << ans << '\n';
+    if (ans == -1) return;
+    ll mn_dollar = 1e18 , mn_bound = 1e18;
+    int gdts = 0;
+    ll day1 = -1 , day2 = -1;
+    for (int i = 0; i < ans; i++) {
+        if (mn_dollar > A[i]) {
+            day1 = i;
+            mn_dollar = A[i];
+        }
+        if (mn_bound > B[i]) {
+            day2 = i;
+            mn_bound = B[i];
         }
     }
 
-    cout << answer << '\n';
-    if (answer != -1) canBuy(answer, true);
+    int i = 0 , j = 0;
+    for (; i < dollar.size( ) && j < bound.size( );) {
+        ll cost1 = mn_dollar * dollar[i].first , cost2 = mn_bound * bound[j].first;
+        if (cost1 < cost2) {
+            if (S >= cost1) {
+                S -= cost1;
+                cout << dollar[i].second << " " << day1 + 1 << '\n';
+                gdts++;
+                if (gdts >= k) break;
+                i++;
+            }
+            else break;
+        }
+        else {
+            if (S >= cost2) {
+                S -= cost2;
+                cout << bound[j].second << " " << day2 + 1 << '\n';
+                gdts++;
+                if (gdts >= k) break;
+                j++;
+            }
+            else break;
+
+        }
+    }
+    if (gdts >= k) return;
+    while (i < dollar.size( )) {
+        ll cost = mn_dollar * dollar[i].first;
+        if (S >= cost) {
+            S -= cost;
+            cout << dollar[i].second << " " << day1 + 1 << '\n';
+            gdts++;
+            if (gdts >= k) break;
+            i++;
+        }
+        else break;
+    }
+    if (gdts >= k) return;
+    while (j < bound.size( )) {
+        ll cost = mn_bound * bound[j].first;
+        if (S >= cost) {
+            S -= cost;
+            cout << bound[j].second << " " << day2 + 1 << '\n';
+            gdts++;
+            if (gdts >= k) break;
+            j++;
+        }
+        else break;
+    }
+
+
+}
+
+int main( ) {
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+    cout.tie(0);
+    // freopen("input.txt", "r", stdin);
+    // freopen("output.txt", "w", stdout);
+    int _ = 1;
+    // int __ = 1;
+    clock_t z = clock( );
+    // cin >> _;
+
+    while (_--) {
+        // cout << "Case #" << __++ << ": ";
+        testcase( );
+    }
+
+    cerr << endl << "Run Time: " << ((double)(clock( ) - z) / CLOCKS_PER_SEC) << endl;
     return 0;
 }
+
+/*   /\_/\
+*   (= ._.)
+*   / >  \>
+*/
