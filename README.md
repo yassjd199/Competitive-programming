@@ -10,14 +10,12 @@ A topic-organized archive of competitive programming solutions and reusable code
 
 Solution files are generally kept as individual submissions. Check a file's header for its problem link, approach, and complexity when available.
 
-For example, [Gadgets for Dollars and Pounds](Greedy/Gadgets%20for%20Dollars%20and%20Pounds.cpp) is a greedy and binary search solution to [Codeforces 609D](https://codeforces.com/contest/609/problem/D).
-
 ## Compiling a C++ solution
 
 Compile one solution at a time with GNU C++17:
 
 ```sh
-g++ -std=gnu++17 -O2 -I Templates/Cpp "Greedy/Gadgets for Dollars and Pounds.cpp" -o solution
+g++ -std=gnu++17 -O2 -I Templates/Cpp path/to/solution.cpp -o solution
 ./solution < input.txt
 ```
 
