@@ -1,9 +1,21 @@
 /**
  * Author: yassjd199
+ * Problem: https://codeforces.com/contest/609/problem/D
  *
+ * Approach:
+ * Sort gadgets separately by currency cost. For each candidate day, find the
+ * minimum exchange rate seen so far for each currency, then greedily merge the
+ * two lists by converted price. Binary search for the first day when the k
+ * cheapest gadgets fit the budget.
  *
+ * Complexity: O((n + m) log n + m log m) time and O(n + m) space.
+ *
+ * Similar problems in this repo:
+ * - Greedy/Red and Green Apples.cpp: selecting items across categories.
+ *   https://atcoder.jp/contests/abc160/tasks/abc160_e
+ * - BinarySearch/The Delivery Dilemma.java: binary search on feasibility.
+ *   https://codeforces.com/contest/1443/problem/C
  */
-
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
