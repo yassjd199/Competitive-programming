@@ -6,6 +6,8 @@
  *           with the requested items moved to the front in reverse order.
  * Time complexity: O(n(k + m log m))
  * Space complexity: O(nm + k)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

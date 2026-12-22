@@ -6,6 +6,10 @@
  *           fewer than two ones.
  * Time complexity: O(MX log log MX + n^2), where MX = 10^7
  * Space complexity: O(MX + n)
+ * Similar problems in this repo:
+ * - Number Theory/Skibidus and Capping.cpp: uses a sieve to identify
+ *   prime-based pairs while counting valid pairs.
+ *   https://codeforces.com/contest/2065/problem/G
  */
 
 #include <bits/stdc++.h>

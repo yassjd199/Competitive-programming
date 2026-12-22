@@ -5,6 +5,8 @@
  *           previous character with a letter different from both neighbors.
  * Time complexity: O(n)
  * Space complexity: O(n) for the input string
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>
