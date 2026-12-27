@@ -1,5 +1,15 @@
-// @author : yassjd199
-//https://atcoder.jp/contests/abc137/tasks/abc137_e
+/**
+ * Author: yassjd199
+ * Problem: https://atcoder.jp/contests/abc137/tasks/abc137_e
+ * Approach: Transform edge weights by subtracting the per-edge cost, then
+ *           use Bellman-Ford to detect profitable cycles reachable from start.
+ * Time complexity: O(n * m)
+ * Space complexity: O(n + m)
+ * Similar problems in this repo:
+ * - Bellman_Ford/Wormholes.cpp: uses Bellman-Ford relaxations to detect a
+ *   reachable negative cycle.
+ *   https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=499
+ */
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>

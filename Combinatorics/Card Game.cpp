@@ -1,8 +1,13 @@
 /**
  * Author: yassjd199
- * https://www.spoj.com/problems/HC12/
- *
- *
+ * Problem: https://www.spoj.com/problems/HC12/
+ * Approach: Sort the values and weight each value A[i] by the number of
+ *           k-element subsets in which it is the maximum, C(i, k - 1).
+ * Time complexity: O(MX + n log n + n log MOD)
+ * Space complexity: O(MX + n)
+ * Similar problems in this repo:
+ * - Combinatorics/Almost Identity Permutations.java: uses binomial
+ *   coefficients to count combinatorial choices. https://codeforces.com/contest/888/problem/D
  */
 
 #include <bits/stdc++.h>

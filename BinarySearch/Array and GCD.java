@@ -1,6 +1,13 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/2104/problem/D
+ * Problem: https://codeforces.com/contest/2104/problem/D
+ * Approach: Sieve primes, sort the values, and binary search the minimum
+ *           number of smallest values to discard so the rest can be matched
+ *           to consecutive primes using the accumulated surplus.
+ * Time complexity: O(MX log log MX + n log n)
+ * Space complexity: O(MX + n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 import static java.lang.Math.max;

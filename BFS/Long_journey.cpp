@@ -1,5 +1,14 @@
-// author : yassjd199
-//https://csacademy.com/contest/archive/task/long_journey/statement/
+/**
+ * Author: yassjd199
+ * Problem: https://csacademy.com/contest/archive/task/long_journey/statement/
+ * Approach: Run BFS from S, A, and B. Keep vertices satisfying the shortest
+ *           route distance equality and maximize their distance from S.
+ * Time complexity: O(n + m)
+ * Space complexity: O(n + m)
+ * Similar problems in this repo:
+ * - BFS/The_Two_Routes.cpp: runs BFS on two graph variants to compare shortest
+ *   route distances. https://codeforces.com/contest/601/problem/A
+ */
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>

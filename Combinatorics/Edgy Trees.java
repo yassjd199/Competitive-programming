@@ -1,6 +1,12 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/1139/problem/C
+ * Problem: https://codeforces.com/contest/1139/problem/C
+ * Approach: DSU groups vertices connected by zero-weight edges, then subtract
+ *           the monochromatic sequences inside each component from n^k.
+ * Time complexity: O(n alpha(n) + n log k)
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 import static java.lang.Math.max;

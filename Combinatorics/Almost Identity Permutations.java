@@ -1,6 +1,12 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/888/problem/D
+ * Problem: https://codeforces.com/contest/888/problem/D
+ * Approach: Sum over the number i of moved positions: choose those positions
+ *           and multiply by the derangement count for i (i <= 4).
+ * Time complexity: O(k^2), with k <= 4
+ * Space complexity: O(1)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 import static java.lang.Math.max;

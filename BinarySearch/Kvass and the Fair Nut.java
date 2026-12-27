@@ -1,6 +1,12 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/1084/problem/B
+ * Problem: https://codeforces.com/contest/1084/problem/B
+ * Approach: Binary search the largest level X such that every value is at
+ *           least X and the total amount above X can cover the required sum.
+ * Time complexity: O(n log C), where C = 10^13
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 import static java.lang.Math.max;

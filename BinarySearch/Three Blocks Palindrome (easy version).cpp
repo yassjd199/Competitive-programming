@@ -1,6 +1,13 @@
 /**
  * Author: yassjd199
- * https://codeforces.com/contest/1335/problem/E1
+ * Problem: https://codeforces.com/contest/1335/problem/E1
+ * Approach: Enumerate the middle interval and each outer value; combine its
+ *           middle frequency with the smaller matching count on both ends.
+ * Time complexity: O(26 * n^2) per test case
+ * Space complexity: O(26 * n)
+ * Similar problems in this repo:
+ * - BinarySearch/Three Blocks Palindrome (hard version).cpp: solves the same
+ *   problem with a faster prefix-count search. https://codeforces.com/contest/1335/problem/E2
  *
  */
 

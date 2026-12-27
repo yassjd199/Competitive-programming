@@ -1,7 +1,13 @@
 /**
  * Created on: 2025-03-31
  * Author: yassjd199
- * https://codeforces.com/problemset/problem/888/C
+ * Problem: https://codeforces.com/problemset/problem/888/C
+ * Approach: Binary search the smallest substring length for which some letter
+ *           appears in every window of that length.
+ * Time complexity: O(26 * n log n)
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

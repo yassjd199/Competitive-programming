@@ -1,5 +1,13 @@
-// @author : yassjd199
-//https://codeforces.com/contest/2028/problem/C
+/**
+ * Author: yassjd199
+ * Problem: https://codeforces.com/contest/2028/problem/C
+ * Approach: Greedily count qualifying segments from both ends, then binary
+ *           search the largest kept interval for each possible left endpoint.
+ * Time complexity: O(n log n) per test case
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
+ */
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>

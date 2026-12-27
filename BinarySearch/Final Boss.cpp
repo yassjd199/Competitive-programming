@@ -1,7 +1,14 @@
 /**
  * Created on: 2025-03-08
  * Author: yassjd199
- * https://codeforces.com/contest/1985/problem/F
+ * Problem: https://codeforces.com/contest/1985/problem/F
+ * Approach: Binary search the earliest time when the total damage from all
+ *           attacks, each repeating at its cooldown, reaches the boss's health.
+ * Time complexity: O(n log C) per test case, where C = 10^13
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - BinarySearch/Beautiful Sequence.cpp: binary searches a threshold using a
+ *   monotone feasibility check. https://codeforces.com/contest/2070/problem/C
  */
 
 #include <bits/stdc++.h>

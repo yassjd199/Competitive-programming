@@ -1,6 +1,13 @@
 /**
  * Author: yassjd199
- * https://codeforces.com/contest/1335/problem/E2
+ * Problem: https://codeforces.com/contest/1335/problem/E2
+ * Approach: Build prefix counts, then for each outer value and suffix count
+ *           binary search the earliest prefix that supplies the same count.
+ * Time complexity: O(MX * n + n log n) per test case, where MX <= 27
+ * Space complexity: O(MX * n)
+ * Similar problems in this repo:
+ * - BinarySearch/Three Blocks Palindrome (easy version).cpp: solves the same
+ *   problem by directly enumerating the middle interval. https://codeforces.com/contest/1335/problem/E1
  *
  */
 

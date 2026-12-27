@@ -1,3 +1,16 @@
+/**
+ * Author: yassjd199
+ * Problem: https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=499
+ * Approach: Run Bellman-Ford from the source and check for any edge that can
+ *           still relax after n - 1 rounds.
+ * Time complexity: O(n * m)
+ * Space complexity: O(n + m)
+ * Similar problems in this repo:
+ * - Bellman_Ford/Coins Respawn.cpp: uses Bellman-Ford to detect a profitable
+ *   cycle relevant to the destination.
+ *   https://atcoder.jp/contests/abc137/tasks/abc137_e
+ */
+
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>
@@ -22,12 +35,6 @@ const int N = 1e6 + 1, M = 20;
 #define rall(x) (x).rbegin(), (x).rend()
 template<typename T> using Set = tree<T, null_type, less<T>, rb_tree_tag, tree_order_statistics_node_update>;
 template<typename K, typename V> using Map = tree<K, V, less<K>, rb_tree_tag, tree_order_statistics_node_update>;
-
-/*
-	made by yassjd199
-	https://onlinejudge.org/index.php?option=com_onlinejudge&Itemid=8&page=show_problem&problem=499
-
-*/
 
 void dbg_out() {
 	cerr << endl;

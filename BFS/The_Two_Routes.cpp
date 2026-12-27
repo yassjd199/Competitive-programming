@@ -1,5 +1,14 @@
-// author : yassjd199
-//https://codeforces.com/contest/601/problem/A
+/**
+ * Author: yassjd199
+ * Problem: https://codeforces.com/contest/601/problem/A
+ * Approach: Build the given graph and its complement, run BFS from vertex 1
+ *           in each, then take the smaller reachable distance to n.
+ * Time complexity: O(n^2 log n)
+ * Space complexity: O(n^2)
+ * Similar problems in this repo:
+ * - BFS/Long_journey.cpp: uses BFS distances from multiple sources to analyze
+ *   shortest routes. https://csacademy.com/contest/archive/task/long_journey/statement/
+ */
 
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>

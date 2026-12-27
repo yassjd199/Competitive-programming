@@ -1,7 +1,13 @@
 /**
  * Created on: 2025-08-22
  * Author: yassjd199
- * https://atcoder.jp/contests/abc182/tasks/abc182_e
+ * Problem: https://atcoder.jp/contests/abc182/tasks/abc182_e
+ * Approach: For each light, use the nearest walls to mark its visible row
+ *           and column ranges with difference arrays, then count lit cells.
+ * Time complexity: O(h * w + n log(max(h, w)))
+ * Space complexity: O(h * w)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

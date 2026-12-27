@@ -2,8 +2,14 @@ import java.io.*;
 import java.util.*;
 
 /*
-    author: yassjd199
-    https://www.codechef.com/AUG14/problems/REVERSE
+ * Author: yassjd199
+ * Problem: https://www.codechef.com/AUG14/problems/REVERSE
+ * Approach: Use 0-1 BFS on the graph, where original edges cost 0 and
+ *           traversing an edge in reverse costs 1.
+ * Time complexity: O(n + m)
+ * Space complexity: O(n + m)
+ * Similar problems in this repo:
+ * - No strong match found.
 */
 
 public class Main {

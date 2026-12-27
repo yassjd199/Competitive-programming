@@ -11,7 +11,13 @@ import static java.util.stream.Collectors.joining;
 import static java.util.stream.Collectors.toList;
 /*
  Author: yassjd199
- https://www.hackerrank.com/challenges/connecting-towns/problem
+ Problem: https://www.hackerrank.com/challenges/connecting-towns/problem
+ Approach: Multiply the number of route choices between each consecutive pair
+           of towns modulo 1,234,567.
+ Time complexity: O(n)
+ Space complexity: O(1) extra space
+ Similar problems in this repo:
+ - No strong match found.
     
 
 */

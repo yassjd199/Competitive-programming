@@ -1,6 +1,12 @@
 /**
  * Author: yassjd199
- * https://codeforces.com/contest/1513/problem/B
+ * Problem: https://codeforces.com/contest/1513/problem/B
+ * Approach: Find the bitwise AND of all values. Count its occurrences and
+ *           choose the first two positions, then permute the remaining values.
+ * Time complexity: O(n + N) preprocessing, O(n) per test case
+ * Space complexity: O(N + n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

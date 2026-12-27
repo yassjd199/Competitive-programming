@@ -1,5 +1,13 @@
-// Author: yassjd199
-// https://codeforces.com/contest/1671/problem/C
+/**
+ * Author: yassjd199
+ * Problem: https://codeforces.com/contest/1671/problem/C
+ * Approach: Sort prices and build prefix sums. For each affordable prefix,
+ *           count how many days it can be bought as the budget grows daily.
+ * Time complexity: O(n log n) per test case
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
+ */
 
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>

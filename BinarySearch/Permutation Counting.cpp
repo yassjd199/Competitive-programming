@@ -1,5 +1,14 @@
-// @author : yassjd199
-//https://codeforces.com/contest/1972/problem/C
+/**
+ * Author: yassjd199
+ * Problem: https://codeforces.com/contest/1972/problem/C
+ * Approach: Binary search the largest common level whose total deficits fit
+ *           the available budget, then count the remaining arrangements.
+ * Time complexity: O(n log C), where C = 10^18
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - BinarySearch/Kvass and the Fair Nut.java: binary searches a level under a
+ *   total surplus/deficit constraint. https://codeforces.com/contest/1084/problem/B
+ */
 #include <bits/stdc++.h>
 #include <ext/pb_ds/assoc_container.hpp>
 #include <ext/pb_ds/tree_policy.hpp>

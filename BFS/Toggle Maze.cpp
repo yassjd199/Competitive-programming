@@ -1,7 +1,12 @@
 /**
  * Author: yassjd199
- * https://atcoder.jp/contests/abc420/tasks/abc420_d
- *
+ * Problem: https://atcoder.jp/contests/abc420/tasks/abc420_d
+ * Approach: Run BFS on grid position plus toggle state; entering a toggle
+ *           cell flips which marked cells can be traversed.
+ * Time complexity: O(h * w)
+ * Space complexity: O(h * w)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

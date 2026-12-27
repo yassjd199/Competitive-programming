@@ -1,8 +1,12 @@
 /**
- *
- * yassjd199
- * https://codeforces.com/contest/2162/problem/D
- *
+ * Author: yassjd199
+ * Problem: https://codeforces.com/contest/2162/problem/D
+ * Approach: Query the total interval-length difference, then binary search
+ *           the first prefix where the two oracle sums diverge.
+ * Time complexity: O(log n) queries
+ * Space complexity: O(1)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

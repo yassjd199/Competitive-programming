@@ -1,6 +1,13 @@
 /*
  * Author: yassjd199
- * https://www.spoj.com/problems/PPATH/
+ * Problem: https://www.spoj.com/problems/PPATH/
+ * Approach: Precompute four-digit primes, then BFS between primes that differ
+ *           in exactly one digit.
+ * Time complexity: O(10^4 sqrt(10^4) + T * P^2 * 4), where P is the number
+ *                  of four-digit primes.
+ * Space complexity: O(10^5 + P)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 import static java.lang.Math.max;

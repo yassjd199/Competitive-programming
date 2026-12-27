@@ -12,7 +12,13 @@ import static java.util.stream.Collectors.toList;
 /*
 
     Author: yassjd199
-    https://www.hackerrank.com/challenges/a-chocolate-fiesta/problem
+    Problem: https://www.hackerrank.com/challenges/a-chocolate-fiesta/problem
+    Approach: Count even-sum subsets from the parity counts, then subtract the
+              empty subset.
+    Time complexity: O(n + log n)
+    Space complexity: O(n)
+    Similar problems in this repo:
+    - No strong match found.
 
 */
 class Result {

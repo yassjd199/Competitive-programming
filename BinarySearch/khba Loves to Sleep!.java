@@ -1,6 +1,13 @@
 /*
  * Author: yassjd199
- * 
+ * Problem: https://codeforces.com/contest/2167/problem/E
+ * Approach: Binary search the maximum possible minimum distance from friends,
+ *           then construct k distinct teleport positions satisfying it.
+ * Time complexity: O((n + k) log n)
+ * Space complexity: O(N + n + k), with N = 1,000,006 for the position array
+ * Similar problems in this repo:
+ * - BinarySearch/Vika and the Bridge.java: binary searches a minimum worst
+ *   gap across positions. https://codeforces.com/contest/1848/problem/B
  */
 
 import static java.lang.Math.max;

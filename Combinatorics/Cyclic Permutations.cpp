@@ -1,6 +1,12 @@
 /**
  * Author: yassjd199
- * https://codeforces.com/contest/1391/submission/311007476
+ * Problem: https://codeforces.com/contest/1391/problem/C
+ * Approach: Compute n! modulo MOD and subtract the 2^(n - 1) non-cyclic
+ *           permutations counted by the formula.
+ * Time complexity: O(n + log n)
+ * Space complexity: O(1)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

@@ -1,6 +1,12 @@
 /*
  * Author: yassjd199
- * https://vjudge.net/problem/UVA-11231
+ * Problem: https://vjudge.net/problem/UVA-11231
+ * Approach: Use a parity formula to count the requested color in rectangles,
+ *           then apply inclusion-exclusion to count valid 8-by-8 placements.
+ * Time complexity: O(1) per input case
+ * Space complexity: O(1)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 import static java.lang.Math.max;

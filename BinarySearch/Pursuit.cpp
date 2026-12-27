@@ -1,7 +1,12 @@
 /**
  * Author: yassjd199
- * https://codeforces.com/contest/1530/problem/C
- *
+ * Problem: https://codeforces.com/contest/1530/problem/C
+ * Approach: Sort both score lists, then binary search the minimum number of
+ *           added 100-point scores needed for the first player to catch up.
+ * Time complexity: O(n log n) per test case
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

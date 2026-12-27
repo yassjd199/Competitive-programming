@@ -1,7 +1,13 @@
 /**
  * Created on: 2025-03-01
  * Author: yassjd199
- * https://codeforces.com/contest/2070/problem/C
+ * Problem: https://codeforces.com/contest/2070/problem/C
+ * Approach: Binary search the minimum threshold; the check counts contiguous
+ *           runs of required blue cells whose values exceed that threshold.
+ * Time complexity: O(n log C) per test case, where C = 10^10
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

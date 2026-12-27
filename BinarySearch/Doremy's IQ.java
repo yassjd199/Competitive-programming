@@ -1,6 +1,13 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/1708/problem/C
+ * Problem: https://codeforces.com/contest/1708/problem/C
+ * Approach: Binary search how many contests to skip; for a candidate, greedily
+ *           skip the earliest contests that exceed the current IQ budget.
+ * Time complexity: O(n log n) per test case
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - BinarySearch/Keshi Is Throwing a Party.cppo: binary searches a feasible
+ *   count using a greedy check. https://codeforces.com/contest/1610/problem/C
  */
 
 import static java.lang.Math.max;

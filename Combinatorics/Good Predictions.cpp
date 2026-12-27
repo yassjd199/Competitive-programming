@@ -1,7 +1,12 @@
 /**
  * Author: yassjd199
- * https://www.spoj.com/problems/GOODB/
- *
+ * Problem: https://www.spoj.com/problems/GOODB/
+ * Approach: Compute the multinomial coefficient n! / (w! t! r!) modulo MOD
+ *           using precomputed factorials and modular inverses.
+ * Time complexity: O(MX + log MOD)
+ * Space complexity: O(MX)
+ * Similar problems in this repo:
+ * - No strong match found.
  */
 
 #include <bits/stdc++.h>

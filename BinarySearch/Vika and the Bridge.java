@@ -1,6 +1,13 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/1848/problem/B
+ * Problem: https://codeforces.com/contest/1848/problem/B
+ * Approach: Binary search the smallest allowed gap; for each color, check
+ *           whether one oversized gap can be split by repainting one plank.
+ * Time complexity: O((n + k) log n) per test case
+ * Space complexity: O(N + n + k), with N = 1,000,006 for the position array
+ * Similar problems in this repo:
+ * - BinarySearch/K-Dominant Character.cpp: binary searches the smallest bound
+ *   on gaps between occurrences. https://codeforces.com/problemset/problem/888/C
  */
 
 import static java.lang.Math.max;

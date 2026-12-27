@@ -1,6 +1,13 @@
 /*
  * Author: yassjd199
- * https://codeforces.com/contest/1443/problem/C
+ * Problem: https://codeforces.com/contest/1443/problem/C
+ * Approach: Binary search the minimum time; the check sums delivery times for
+ *           items whose cooking time exceeds the candidate.
+ * Time complexity: O(n log C) per test case, where C = 10^18
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - BinarySearch/Final Boss.cpp: binary searches minimum time with a monotone
+ *   feasibility check. https://codeforces.com/contest/1985/problem/F
  */
 
 import static java.lang.Math.max;

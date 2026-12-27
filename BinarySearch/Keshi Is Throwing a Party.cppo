@@ -1,5 +1,14 @@
-// Author: yassjd199
-// https://codeforces.com/contest/1610/problem/C
+/**
+ * Author: yassjd199
+ * Problem: https://codeforces.com/contest/1610/problem/C
+ * Approach: Binary search the maximum group size; greedily scan candidates and
+ *           accept each one when its left/right limits allow the next slot.
+ * Time complexity: O(n log n) per test case
+ * Space complexity: O(n)
+ * Similar problems in this repo:
+ * - BinarySearch/Doremy's IQ.java: binary searches a feasible count using a
+ *   greedy check. https://codeforces.com/contest/1708/problem/C
+ */
 
 
 #include <bits/stdc++.h>
